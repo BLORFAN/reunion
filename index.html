@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résumé de Réunion — Épreuves Pratiques</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --ink: #1a2940;
+    --blue: #1e5fa8;
+    --sky: #3a86d4;
+    --accent: #e8a020;
+    --light: #f4f7fb;
+    --muted: #8a9ab5;
+    --white: #ffffff;
+    --border: #d0daea;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--light);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,134,212,.25) 0%, transparent 70%);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--sky) 60%, transparent 100%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(232,160,32,.15);
+    border: 1px solid rgba(232,160,32,.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .meta-item svg { flex-shrink: 0; }
+
+  /* ── HOMMAGE ── */
+  .hommage {
+    background: linear-gradient(135deg, #1a2940 0%, #0d1b2a 100%);
+    border-left: 4px solid var(--accent);
+    padding: 18px 24px;
+    margin: 0 40px;
+    position: relative;
+    top: -1px;
+  }
+  .hommage p {
+    color: rgba(255,255,255,.75);
+    font-size: 13.5px;
+    font-style: italic;
+  }
+  .hommage strong { color: var(--accent); font-style: normal; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    animation: fadeUp .5s ease both;
+  }
+  .section:nth-child(1) { animation-delay: .05s; }
+  .section:nth-child(2) { animation-delay: .10s; }
+  .section:nth-child(3) { animation-delay: .15s; }
+  .section:nth-child(4) { animation-delay: .20s; }
+  .section:nth-child(5) { animation-delay: .25s; }
+  .section:nth-child(6) { animation-delay: .30s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 38px; height: 38px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .icon-blue  { background: rgba(30,95,168,.1); }
+  .icon-green { background: rgba(22,160,100,.1); }
+  .icon-amber { background: rgba(232,160,32,.12); }
+  .icon-red   { background: rgba(220,50,50,.1); }
+  .icon-teal  { background: rgba(20,150,160,.1); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* ── ITEMS ── */
+  .item-list { list-style: none; }
+  .item-list li {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(208,218,234,.6);
+    font-size: 14px;
+    color: #2c3e55;
+  }
+  .item-list li:last-child { border-bottom: none; }
+  .bullet {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bullet svg { width: 10px; height: 10px; }
+
+  /* ── COMPETENCES GRID ── */
+  .competences-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .comp-card {
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .comp-card .comp-num {
+    font-size: 28px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .comp-card .comp-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .comp-card .comp-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .c1 { background: rgba(30,95,168,.06);  border-color: rgba(30,95,168,.2);  } .c1 .comp-num { color: #1e5fa8; }
+  .c2 { background: rgba(22,160,100,.06); border-color: rgba(22,160,100,.2); } .c2 .comp-num { color: #16a064; }
+  .c3 { background: rgba(160,60,200,.06); border-color: rgba(160,60,200,.2); } .c3 .comp-num { color: #a03cc8; }
+  .c4 { background: rgba(232,160,32,.06); border-color: rgba(232,160,32,.3); } .c4 .comp-num { color: #c88a10; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 6px; bottom: 6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), var(--sky), transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: #2c3e55;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -24px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--sky);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--sky);
+  }
+  .tl-item strong { color: var(--blue); }
+
+  /* ── PILLS ── */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pill {
+    background: rgba(30,95,168,.08);
+    border: 1px solid rgba(30,95,168,.2);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .pill.amber {
+    background: rgba(232,160,32,.1);
+    border-color: rgba(232,160,32,.3);
+    color: #a06010;
+  }
+  .pill.red {
+    background: rgba(220,50,50,.08);
+    border-color: rgba(220,50,50,.2);
+    color: #c02020;
+  }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(232,160,32,.08);
+    border: 1px solid rgba(232,160,32,.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 13.5px;
+    color: #6b4a00;
+  }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Compte-rendu officiel</div>
+  <h1>Réunion de coordination — Épreuves pratiques avec enseignement spécifique</h1>
+  <div class="header-meta">
+    <div class="meta-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      18 au 29 mai 2025
+    </div>
+    <div class="meta-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Réunion d'entente académique
+    </div>
+    <div class="meta-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Tous les établissements
+    </div>
+  </div>
+</header>
+
+<div class="hommage">
+  <p>Une pensée est adressée à <strong>Guillaume</strong>, collègue enseignant engagé et dynamique, qui nous a quittés ce weekend. Toute notre solidarité va à ses proches, sa famille et ses collègues.</p>
+</div>
+
+<div class="container">
+
+  <!-- ORGANISATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">📋</div>
+      <h2 class="section-title">Organisation générale</h2>
+    </div>
+    <ul class="item-list">
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Circulaire académique envoyée à tous les établissements (notes de service septembre 2025).
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Vérifier les <strong>convocations candidats et examinateurs</strong> à partir du tableau de jury officiel.
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Tableau récapitulatif des sujets choisis à <strong>remonter en fin de semaine</strong>.
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Sujets issus de la <strong>Banque Nationale de Sujets</strong> — ne pas les modifier.
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Sujet et document source <strong>imprimés</strong> pour chaque candidat.
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Candidats individuels intégrés au planning comme des candidats scolaires.
+      </li>
+    </ul>
+    <div class="alert">
+      <span class="alert-icon">⚠️</span>
+      <span>En cas de <strong>fraude avérée</strong> : confisquer le matériel, poursuivre l'évaluation du candidat et rédiger un procès-verbal transmis au chef de centre.</span>
+    </div>
+  </div>
+
+  <!-- DÉROULEMENT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-teal">⏱️</div>
+      <h2 class="section-title">Déroulement des épreuves</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><strong>Arrivée des examinateurs :</strong> 1h avant pour la 1ère journée (ex : 7h30 si candidats à 8h30), 30 min les jours suivants.</div>
+      <div class="tl-item"><strong>Durée :</strong> 2 heures par vague, avec 3 candidats en simultané par examinateur.</div>
+      <div class="tl-item"><strong>Tirage au sort :</strong> Chaque candidat tire son sujet aléatoirement — caractère imprévisible garanti. Prévoir 3 exemplaires si sujets dupliqués.</div>
+      <div class="tl-item"><strong>Mise en loge :</strong> Les candidats restent isolés jusqu'à 11h pour éviter toute communication entre vagues du matin et de l'après-midi.</div>
+      <div class="tl-item"><strong>Ordinateurs :</strong> Connectés à Internet. L'utilisation de l'IA <em>n'est pas</em> considérée comme fraude.</div>
+    </div>
+    <div class="pills">
+      <span class="pill">Coefficient 7</span>
+      <span class="pill">Évaluation orale</span>
+      <span class="pill">Interaction examinateur–candidat</span>
+      <span class="pill amber">Pas de correction de copie</span>
+    </div>
+  </div>
+
+  <!-- GRILLE D'ÉVALUATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">📊</div>
+      <h2 class="section-title">Grille d'évaluation — 4 compétences</h2>
+    </div>
+    <div class="competences-grid">
+      <div class="comp-card c1">
+        <div class="comp-num">1</div>
+        <div class="comp-label">Compétence</div>
+        <div class="comp-name">Analyser</div>
+      </div>
+      <div class="comp-card c2">
+        <div class="comp-num">2</div>
+        <div class="comp-label">Compétence</div>
+        <div class="comp-name">Concevoir</div>
+      </div>
+      <div class="comp-card c3">
+        <div class="comp-num">3</div>
+        <div class="comp-label">Compétence</div>
+        <div class="comp-name">Expérimenter</div>
+      </div>
+      <div class="comp-card c4">
+        <div class="comp-num">4</div>
+        <div class="comp-label">Compétence</div>
+        <div class="comp-name">Communiquer</div>
+      </div>
+    </div>
+    <ul class="item-list" style="margin-top:18px">
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Chaque compétence comprend plusieurs critères avec <strong>descripteurs de niveau 0 à 3</strong> (3e onglet de la grille).
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        <strong>Neutralisation possible :</strong> 1 seul critère par compétence si le sujet ne s'y prête pas — sauf pour "Analyser" (non neutralisable).
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Grille à compléter <strong>au format papier</strong> durant l'épreuve, puis reportée dans le fichier Excel.
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Note finale arrondie au <strong>point entier</strong>. Indiquer obligatoirement la date et la référence du sujet.
+      </li>
+      <li><span class="bullet"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Appréciation globale à rédiger en justifiant le positionnement (comme une copie écrite).
+      </li>
+    </ul>
+  </div>
+
+  <!-- CONSEILS EXAMINATEURS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-amber">💡</div>
+      <h2 class="section-title">Conseils aux examinateurs</h2>
+    </div>
+    <ul class="item-list">
+      <li><span class="bullet" style="background:#e8a020"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        <strong>Interagir régulièrement</strong> avec les candidats : ne pas laisser un candidat bloqué 45 min sans intervention.
+      </li>
+      <li><span class="bullet" style="background:#e8a020"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        <strong>Gérer le temps</strong> pour couvrir les 4 compétences sur les 2 heures.
+      </li>
+      <li><span class="bullet" style="background:#e8a020"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Si blocage sur la simulation : <strong>inviter le candidat à passer à l'expérimentation</strong>.
+      </li>
+      <li><span class="bullet" style="background:#e8a020"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        <strong>Orienter sans valider</strong> explicitement : poser des questions pour faire reformuler, pas pour corriger.
+      </li>
+      <li><span class="bullet" style="background:#e8a020"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Le candidat met ses idées en ordre <strong>en amont</strong> de l'interaction ; l'évaluation se fait lors des échanges oraux.
+      </li>
+      <li><span class="bullet" style="background:#e8a020"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        On peut présenter aux élèves les <strong>4 compétences</strong> mais pas les niveaux de positionnement ni les indicateurs détaillés.
+      </li>
+    </ul>
+  </div>
+
+  <!-- DIVERS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-red">📌</div>
+      <h2 class="section-title">Points divers</h2>
+    </div>
+    <ul class="item-list">
+      <li><span class="bullet" style="background:#1e5fa8"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Les sujets sont accessibles sur des sites privés ; la Banque Nationale n'est <strong>pas confidentielle</strong>.
+      </li>
+      <li><span class="bullet" style="background:#1e5fa8"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Les sujets peuvent être utilisés pour <strong>entraîner les élèves</strong> en s'assurant qu'il n'est pas dans la session d'examen.
+      </li>
+      <li><span class="bullet" style="background:#1e5fa8"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Créer des <strong>sessions nominatives</strong> sur les PC candidats (recommandé, obligatoire l'an prochain).
+      </li>
+      <li><span class="bullet" style="background:#1e5fa8"><svg viewBox="0 0 10 10" fill="white"><polyline points="2,5 4,7 8,3" stroke="white" stroke-width="1.5" fill="none"/></svg></span>
+        Analyse académique des notes par sujet prévue à l'issue des épreuves.
+      </li>
+    </ul>
+    <div class="pills" style="margin-top:16px">
+      <span class="pill red">Coefficient 7</span>
+      <span class="pill amber">Tableau à remonter en fin de semaine</span>
+      <span class="pill">18–29 mai 2025</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  réunion visioh; Épreuves pratiques 2026
+</footer>
+
+</body>
+</html>
